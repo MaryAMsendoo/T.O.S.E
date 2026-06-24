@@ -46,16 +46,24 @@ export function Navbar() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 flex h-16 md:h-20 items-center justify-between">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-3 group flex-shrink-0">
-          <div className="relative w-16 h-10 md:w-18 md:h-12">
+          <div className="relative w-10 h-10 md:w-12 md:h-12">
             <Image
               src="/logo.png"
               alt="T.O.S.E Logo"
               fill
               className="object-contain"
+              sizes="(max-width: 768px) 40px, 48px"
               priority
             />
           </div>
-          
+          <div className="flex flex-col">
+            <span className="font-heading text-lg md:text-xl font-bold text-gold-light group-hover:text-gold transition-colors leading-none">
+              T.O.S.E
+            </span>
+            <span className="text-[10px] md:text-xs text-text-muted font-body tracking-wider hidden sm:block">
+              Trust Operating System
+            </span>
+          </div>
         </Link>
 
         {/* Desktop Nav */}
