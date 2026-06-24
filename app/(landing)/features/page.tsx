@@ -24,7 +24,7 @@ const features = [
     tagline: "Your money is always protected",
     description:
       "Funds are held securely in escrow before any work begins. Payments are released automatically when milestones are met — giving both parties full confidence in every transaction.",
-    image: "/event15.png",
+    image: "/payment.png",
     benefits: [
       "Milestone-based payment releases",
       "Built-in dispute resolution",
