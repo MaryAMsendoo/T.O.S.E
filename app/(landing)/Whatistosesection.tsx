@@ -111,7 +111,7 @@ export default function WhatIsToseSection() {
               <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/40 to-transparent pointer-events-none" />
             </div>
 
-           
+
           </motion.div>
 
           {/* Right — Description + pillars */}
@@ -158,43 +158,6 @@ export default function WhatIsToseSection() {
             </div>
           </motion.div>
         </div>
-
-        {/* Pillars / Core modules strip */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-        >
-          <p className="text-center text-xs font-semibold tracking-[0.3em] uppercase text-[#5A5A5A] mb-8">
-            Everything your entertainment business needs
-          </p>
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
-            {pillars.map(({ icon: Icon, label }, i) => (
-              <motion.div
-                key={label}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.07 }}
-                className="group flex flex-col items-center gap-3 p-4 rounded-xl bg-[#141414] border border-[#2A2A2A] hover:border-[#C9973A]/40 hover:bg-[#1A1A1A] transition-all duration-200 cursor-pointer"
-              >
-                <div
-                  className="w-10 h-10 rounded-lg flex items-center justify-center transition-all duration-200 group-hover:scale-110"
-                  style={{
-                    background: "linear-gradient(135deg, #1a1200, #2a1e00)",
-                    border: "1px solid rgba(201,151,58,0.2)",
-                  }}
-                >
-                  <Icon size={18} className="text-[#C9973A]" />
-                </div>
-                <p className="text-[10px] sm:text-xs text-[#9A9A9A] text-center font-medium leading-tight group-hover:text-white transition-colors duration-200">
-                  {label}
-                </p>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
       </div>
     </section>
   );

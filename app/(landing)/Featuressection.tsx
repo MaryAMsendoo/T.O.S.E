@@ -142,16 +142,6 @@ export default function FeaturesSection() {
                   <h3 className="text-base font-semibold text-white mb-2">{title}</h3>
                   <p className="text-sm text-[#9A9A9A] leading-relaxed">{description}</p>
                 </div>
-
-                {/* Highlights */}
-                <div className="flex flex-col gap-2 mt-auto pt-4 border-t border-[#2A2A2A]">
-                  {highlights.map((h) => (
-                    <div key={h} className="flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#C9973A] shrink-0" />
-                      <span className="text-xs text-[#9A9A9A]">{h}</span>
-                    </div>
-                  ))}
-                </div>
               </div>
 
               {/* Hover glow */}

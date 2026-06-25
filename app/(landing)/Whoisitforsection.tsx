@@ -137,14 +137,7 @@ export default function WhoIsItForSection() {
               <div className="flex flex-col gap-4 p-5 flex-1">
                 <p className="text-sm text-[#9A9A9A] leading-relaxed">{description}</p>
 
-                <div className="grid grid-cols-2 gap-2 mt-auto">
-                  {benefits.map((b) => (
-                    <div key={b} className="flex items-center gap-1.5">
-                      <span className="w-1 h-1 rounded-full bg-[#C9973A] shrink-0" />
-                      <span className="text-xs text-[#9A9A9A]">{b}</span>
-                    </div>
-                  ))}
-                </div>
+                
 
                 <button className="mt-2 flex items-center gap-2 text-xs font-semibold text-[#C9973A] group-hover:gap-3 transition-all duration-200">
                   Learn more <ArrowRight size={13} />
