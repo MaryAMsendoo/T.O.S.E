@@ -57,7 +57,7 @@ export default function SignupPage() {
       
       // Navigate to dashboard after delay
       setTimeout(() => {
-        router.push("/admin");
+        router.push("/planner/dashboard");
       }, 1500);
       
     } catch (error) {
