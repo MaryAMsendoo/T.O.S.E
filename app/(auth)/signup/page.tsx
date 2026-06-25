@@ -4,9 +4,12 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { Mail, Lock, Eye, EyeOff, User, ArrowRight, Check } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { Mail, Lock, Eye, EyeOff, User, ArrowRight } from "lucide-react";
+import { toast } from "sonner";
 
 export default function SignupPage() {
+  const router = useRouter();
   const [isMounted, setIsMounted] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -21,14 +24,46 @@ export default function SignupPage() {
     setIsMounted(true);
   }, []);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (password !== confirmPassword) return;
+    
+    // Validation
+    if (!name || !email || !password || !confirmPassword) {
+      toast.error("Please fill in all fields");
+      return;
+    }
+
+    if (password !== confirmPassword) {
+      toast.error("Passwords do not match");
+      return;
+    }
+
+    if (password.length < 8) {
+      toast.error("Password must be at least 8 characters");
+      return;
+    }
     
     setIsLoading(true);
-    setTimeout(() => {
+
+    // Simulate API call
+    try {
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+      
+      // Success
+      toast.success("Account created successfully! 🎉", {
+        description: "Welcome to T.O.S.E. You're being redirected to your dashboard.",
+        duration: 3000,
+      });
+      
+      // Navigate to dashboard after delay
+      setTimeout(() => {
+        router.push("/admin");
+      }, 1500);
+      
+    } catch (error) {
+      toast.error("Something went wrong. Please try again.");
       setIsLoading(false);
-    }, 1500);
+    }
   };
 
   return (
@@ -56,7 +91,6 @@ export default function SignupPage() {
                 />
               )}
             </div>
-           
           </Link>
 
           <div className="mb-6">

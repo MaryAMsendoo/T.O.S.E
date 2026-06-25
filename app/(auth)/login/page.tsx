@@ -4,9 +4,12 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Mail, Lock, Eye, EyeOff, ArrowRight } from "lucide-react";
+import { toast } from "sonner";
 
 export default function LoginPage() {
+  const router = useRouter();
   const [isMounted, setIsMounted] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [email, setEmail] = useState("");
@@ -17,12 +20,36 @@ export default function LoginPage() {
     setIsMounted(true);
   }, []);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    
+    // Validation
+    if (!email || !password) {
+      toast.error("Please fill in all fields");
+      return;
+    }
+
     setIsLoading(true);
-    setTimeout(() => {
+
+    // Simulate API call
+    try {
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+      
+      // Success
+      toast.success("Welcome back! 🎉", {
+        description: "You've been successfully logged in. Redirecting to dashboard...",
+        duration: 3000,
+      });
+      
+      // Navigate to dashboard after delay
+      setTimeout(() => {
+        router.push("/admin");
+      }, 1500);
+      
+    } catch (error) {
+      toast.error("Invalid credentials. Please try again.");
       setIsLoading(false);
-    }, 1500);
+    }
   };
 
   return (
@@ -50,7 +77,6 @@ export default function LoginPage() {
                 />
               )}
             </div>
-            
           </Link>
 
           <div className="mb-6">
@@ -155,6 +181,15 @@ export default function LoginPage() {
               Create one now
             </Link>
           </p>
+
+          {/* Demo Credentials */}
+          <div className="mt-4 p-3 rounded-xl bg-[#0A0A0A] border border-[#2A2A2A]">
+            <p className="text-xs text-[#5A5A5A] text-center">
+              Demo: <span className="text-[#9A9A9A]">demo@tose.com</span>{" "}
+              <span className="text-[#5A5A5A]">·</span>{" "}
+              <span className="text-[#9A9A9A]">password</span>
+            </p>
+          </div>
         </div>
       </motion.div>
     </div>

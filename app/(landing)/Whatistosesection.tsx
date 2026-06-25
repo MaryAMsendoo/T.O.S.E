@@ -111,27 +111,7 @@ export default function WhatIsToseSection() {
               <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/40 to-transparent pointer-events-none" />
             </div>
 
-            {/* Floating OS label */}
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.5 }}
-              className="absolute top-5 left-5 px-4 py-2.5 rounded-xl bg-[#0A0A0A]/80 border border-[#C9973A]/40 backdrop-blur-sm"
-            >
-              <p className="text-xs text-[#9A9A9A]">Powered by</p>
-              <p
-                className="text-sm font-bold"
-                style={{
-                  background: "linear-gradient(135deg, #E8C56A, #C9973A)",
-                  WebkitBackgroundClip: "text",
-                  WebkitTextFillColor: "transparent",
-                  backgroundClip: "text",
-                }}
-              >
-                AI Chief of Staff
-              </p>
-            </motion.div>
+           
           </motion.div>
 
           {/* Right — Description + pillars */}

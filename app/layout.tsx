@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Playfair_Display, DM_Sans } from "next/font/google";
 import "./globals.css";
+import { Toaster } from "sonner";
+
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -28,6 +30,19 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${playfair.variable} ${dmSans.variable} antialiased`}>
         {children}
+         <Toaster 
+          position="top-right"
+          toastOptions={{
+            style: {
+              background: "#141414",
+              border: "1px solid #2A2A2A",
+              color: "#FFFFFF",
+              borderRadius: "12px",
+            },
+            className: "font-body",
+            duration: 4000,
+          }}
+        />
       </body>
     </html>
   );

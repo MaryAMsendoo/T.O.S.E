@@ -103,7 +103,7 @@ export function Navbar() {
           href="/"
           className="flex items-center gap-3 group flex-shrink-0 focus:outline-none focus:ring-2 focus:ring-gold/50 rounded-lg transition-all duration-200"
         >
-          <div className="relative w-10 h-10 md:w-12 md:h-12">
+          <div className="relative w-10 h-10 md:w-16 md:h-12">
             <Image
               src="/logo.png"
               alt="T.O.S.E Logo"
@@ -113,14 +113,7 @@ export function Navbar() {
               priority
             />
           </div>
-          <div className="flex flex-col">
-            <span className="font-heading text-lg md:text-xl font-bold text-gold-light group-hover:text-gold transition-colors leading-none">
-              T.O.S.E
-            </span>
-            <span className="text-[10px] md:text-xs text-text-muted font-body tracking-wider hidden sm:block">
-              Trust Operating System
-            </span>
-          </div>
+         
         </Link>
 
         {/* Desktop Nav */}

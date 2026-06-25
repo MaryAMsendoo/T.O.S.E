@@ -62,7 +62,7 @@ export function Footer() {
             {/* Brand Column */}
             <div className="col-span-2 md:col-span-3 lg:col-span-1">
               <Link href="/" className="flex items-center gap-3 group">
-                <div className="relative w-10 h-10">
+                <div className="relative w-20 h-10">
                   <Image
                     src="/logo.png"
                     alt="T.O.S.E Logo"
@@ -71,14 +71,7 @@ export function Footer() {
                     sizes="40px"
                   />
                 </div>
-                <div className="flex flex-col">
-                  <span className="font-heading text-xl font-bold text-gold-light group-hover:text-gold transition-colors leading-none">
-                    T.O.S.E
-                  </span>
-                  <span className="text-[10px] text-text-muted font-body tracking-wider">
-                    Trust Operating System
-                  </span>
-                </div>
+                
               </Link>
               <p className="mt-4 text-sm text-text-muted max-w-xs font-body leading-relaxed">
                 The AI-powered operating system for the entertainment industry.
