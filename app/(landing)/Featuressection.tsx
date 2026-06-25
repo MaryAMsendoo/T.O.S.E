@@ -122,14 +122,8 @@ export default function FeaturesSection() {
               className="group relative flex flex-col rounded-2xl overflow-hidden border border-[#2A2A2A] bg-[#141414] hover:border-[#C9973A]/40 transition-all duration-300"
             >
               {/* Image */}
-              <div className="relative h-48 overflow-hidden">
-                <Image
-                  src={image}
-                  alt={title}
-                  fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                />
+              <div className="relative h-10 overflow-hidden">
+               
                 <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#141414]/20 to-[#141414]" />
                 <div
                   className="absolute top-3 left-3 w-10 h-10 rounded-xl flex items-center justify-center"
