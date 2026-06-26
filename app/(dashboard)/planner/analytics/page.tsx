@@ -9,33 +9,32 @@ import {
     Calendar,
     Users,
     Wallet,
-    BarChart3,
-    PieChart,
-    LineChart,
-    Activity,
     Download,
-    Filter,
-    ChevronDown,
-    ArrowUpRight,
-    ArrowDownRight,
     DollarSign,
-    Clock,
-    CheckCircle2,
-    XCircle,
     Star,
-    MapPin,
-    Briefcase,
-    Music,
-    Store,
-    Building2,
-    Percent,
-    Award,
-    Zap,
-    Eye,
     ArrowRight,
+    Award,
+    Percent,
 } from "lucide-react";
 import { toast } from "sonner";
 import { motion } from "framer-motion";
+import {
+    BarChart,
+    Bar,
+    XAxis,
+    YAxis,
+    CartesianGrid,
+    Tooltip,
+    Legend,
+    ResponsiveContainer,
+    PieChart,
+    Pie,
+    Cell,
+    LineChart,
+    Line,
+    Area,
+    AreaChart,
+} from "recharts";
 
 // ─── Types ───
 interface Metric {
@@ -207,23 +206,49 @@ const formatCurrency = (amount: number) => {
     return `₦${amount}`;
 };
 
-const maxRevenue = Math.max(...monthlyData.map(d => d.revenue));
-const maxEvents = Math.max(...monthlyData.map(d => d.events));
+// ─── Chart Custom Tooltip ───
+const CustomTooltip = ({ active, payload, label }: any) => {
+    if (active && payload && payload.length) {
+        return (
+            <div className="bg-[#141414] border border-[#2A2A2A] rounded-xl p-3 shadow-xl">
+                <p className="text-xs text-[#5A5A5A] mb-1">{label}</p>
+                {payload.map((entry: any, index: number) => (
+                    <p key={index} className="text-sm font-medium" style={{ color: entry.color }}>
+                        {entry.name}: {entry.name === "Revenue" ? formatCurrency(entry.value) : entry.value}
+                    </p>
+                ))}
+            </div>
+        );
+    }
+    return null;
+};
 
+// ─── Main Component ───
 export default function AnalyticsPage() {
     const [isMounted, setIsMounted] = useState(false);
     const [selectedPeriod, setSelectedPeriod] = useState("year");
-    const [hoveredBar, setHoveredBar] = useState<number | null>(null);
 
     useEffect(() => {
         setIsMounted(true);
     }, []);
 
-    // ─── Stats ───
     const totalEvents = monthlyData.reduce((sum, d) => sum + d.events, 0);
     const totalRevenue = monthlyData.reduce((sum, d) => sum + d.revenue, 0);
     const totalBookings = monthlyData.reduce((sum, d) => sum + d.bookings, 0);
-    const avgBudget = totalRevenue / totalEvents;
+    const avgBudget = totalEvents > 0 ? totalRevenue / totalEvents : 0;
+
+    // ─── Prepare chart data ───
+    const revenueChartData = monthlyData.map(d => ({
+        month: d.month,
+        Revenue: d.revenue,
+        Bookings: d.bookings,
+    }));
+
+    const pieData = eventTypes.map(d => ({
+        name: d.name,
+        value: d.count,
+        color: d.color,
+    }));
 
     if (!isMounted) {
         return (
@@ -284,8 +309,7 @@ export default function AnalyticsPage() {
                                     style={{ background: `${metric.color}15`, border: `1px solid ${metric.color}30` }}>
                                     <Icon size={18} style={{ color: metric.color }} />
                                 </div>
-                                <div className={`flex items-center gap-1 text-xs font-medium ${metric.trend === "up" ? "text-[#4CAF50]" : "text-[#EF4444]"
-                                    }`}>
+                                <div className={`flex items-center gap-1 text-xs font-medium ${metric.trend === "up" ? "text-[#4CAF50]" : "text-[#EF4444]"}`}>
                                     {metric.trend === "up" ? <TrendingUp size={12} /> : <TrendingDown size={12} />}
                                     {metric.change}
                                 </div>
@@ -309,44 +333,27 @@ export default function AnalyticsPage() {
                             <h3 className="text-base font-semibold text-white">Revenue Overview</h3>
                             <p className="text-xs text-[#5A5A5A]">Monthly revenue from all events</p>
                         </div>
-
                     </div>
 
-                    {/* Bar Chart */}
-                    <div className="h-[200px] flex items-end gap-1.5">
-                        {monthlyData.slice(0, 6).map((data, index) => {
-                            const revenueHeight = (data.revenue / maxRevenue) * 100;
-                            const bookingHeight = (data.bookings / 12) * 100;
-                            return (
-                                <div key={data.month} className="flex-1 flex flex-col items-center gap-1">
-                                    <div className="w-full flex items-end gap-1 h-[160px]">
-                                        <div
-                                            className="flex-1 rounded-t-sm transition-all duration-300 cursor-pointer hover:opacity-80"
-                                            style={{
-                                                height: `${revenueHeight}%`,
-                                                minHeight: "4px",
-                                                background: hoveredBar === index ? "linear-gradient(180deg, #E8C56A, #C9973A)" : "#C9973A",
-                                                opacity: hoveredBar === null || hoveredBar === index ? 1 : 0.4,
-                                            }}
-                                            onMouseEnter={() => setHoveredBar(index)}
-                                            onMouseLeave={() => setHoveredBar(null)}
-                                        />
-                                        <div
-                                            className="flex-1 rounded-t-sm transition-all duration-300 cursor-pointer hover:opacity-80"
-                                            style={{
-                                                height: `${bookingHeight}%`,
-                                                minHeight: "4px",
-                                                background: hoveredBar === index ? "linear-gradient(180deg, #60A5FA, #3B82F6)" : "#3B82F6",
-                                                opacity: hoveredBar === null || hoveredBar === index ? 1 : 0.4,
-                                            }}
-                                            onMouseEnter={() => setHoveredBar(index)}
-                                            onMouseLeave={() => setHoveredBar(null)}
-                                        />
-                                    </div>
-                                    <span className="text-[10px] text-[#5A5A5A]">{data.month}</span>
-                                </div>
-                            );
-                        })}
+                    <div className="h-[280px]">
+                        <ResponsiveContainer width="100%" height="100%">
+                            <BarChart data={revenueChartData} margin={{ top: 10, right: 10, left: 0, bottom: 10 }}>
+                                <CartesianGrid strokeDasharray="3 3" stroke="#2A2A2A" />
+                                <XAxis dataKey="month" stroke="#5A5A5A" fontSize={11} />
+                                <YAxis 
+                                    stroke="#5A5A5A" 
+                                    fontSize={11} 
+                                    tickFormatter={(value) => formatCurrency(value)}
+                                />
+                                <Tooltip content={<CustomTooltip />} />
+                                <Legend 
+                                    wrapperStyle={{ color: '#9A9A9A', fontSize: '11px' }}
+                                    iconType="circle"
+                                />
+                                <Bar dataKey="Revenue" fill="#C9973A" radius={[4, 4, 0, 0]} />
+                                <Bar dataKey="Bookings" fill="#3B82F6" radius={[4, 4, 0, 0]} />
+                            </BarChart>
+                        </ResponsiveContainer>
                     </div>
 
                     <div className="mt-4 pt-4 border-t border-[#2A2A2A] flex items-center justify-between text-xs">
@@ -368,24 +375,34 @@ export default function AnalyticsPage() {
                 {/* ─── Event Type Distribution ─── */}
                 <div className="p-6 rounded-2xl bg-[#141414] border border-[#2A2A2A]">
                     <h3 className="text-base font-semibold text-white mb-4">Event Types</h3>
-                    <div className="space-y-3">
-                        {eventTypes.map((type) => (
-                            <div key={type.name}>
-                                <div className="flex items-center justify-between text-sm mb-1">
-                                    <span className="text-[#9A9A9A]">{type.name}</span>
-                                    <span className="text-white font-medium">{type.count}</span>
-                                </div>
-                                <div className="w-full h-2 rounded-full bg-[#2A2A2A] overflow-hidden">
-                                    <div
-                                        className="h-full rounded-full transition-all duration-500"
-                                        style={{
-                                            width: `${type.percentage}%`,
-                                            background: type.color,
-                                        }}
-                                    />
-                                </div>
-                            </div>
-                        ))}
+                    <div className="h-[220px]">
+                        <ResponsiveContainer width="100%" height="100%">
+                            <PieChart>
+                                <Pie
+                                    data={pieData}
+                                    cx="50%"
+                                    cy="50%"
+                                    innerRadius={50}
+                                    outerRadius={80}
+                                    paddingAngle={2}
+                                    dataKey="value"
+                                    label={({ name, percent }) => `${name} ${percent ? (percent * 100).toFixed(0) : 0}%`}
+                                    labelLine={{ stroke: '#2A2A2A', strokeWidth: 1 }}
+                                >
+                                    {pieData.map((entry, index) => (
+                                        <Cell key={`cell-${index}`} fill={entry.color} />
+                                    ))}
+                                </Pie>
+                                <Tooltip 
+                                    contentStyle={{ 
+                                        background: '#141414', 
+                                        border: '1px solid #2A2A2A',
+                                        borderRadius: '12px',
+                                        color: '#FFFFFF'
+                                    }}
+                                />
+                            </PieChart>
+                        </ResponsiveContainer>
                     </div>
 
                     <div className="mt-4 pt-4 border-t border-[#2A2A2A]">
